@@ -1,55 +1,61 @@
 # GitHub Activity CLI
 
-一个轻量的 GitHub 仓库活跃度命令行工具。
+一个轻量但实用的 GitHub 仓库活跃度命令行工具，用来快速查看仓库基础信息、最近提交和近 30 天活跃情况。
 
-它支持两种输入方式：
-- GitHub 仓库 URL，例如 `https://github.com/nodejs/node`
-- `owner/repo`，例如 `nodejs/node`
+## 功能特性
 
-## 功能
+- 支持两种输入：GitHub 仓库 URL 和 `owner/repo`
+- 支持交互模式，连续查询多个仓库，输入 `exit` 退出
+- 展示仓库描述、默认分支、语言、Stars、Forks、Open Issues、License
+- 展示最近若干条提交记录
+- 生成最近 30 天活跃度分析和 Top Authors
+- 支持 `--json` 输出，方便脚本处理
+- 支持 `GITHUB_TOKEN`，降低 GitHub API 限流影响
 
-- 查看仓库基础信息：描述、默认分支、语言、Stars、Forks、Open Issues、License
-- 查看最近若干条提交记录
-- 生成最近 30 天活跃度分析
-- 支持 `--json` 输出，方便脚本或其他程序接入
-- 支持 `GITHUB_TOKEN`，减少 GitHub API 限流影响
-- 支持交互模式，输入 `exit` 退出
+## 安装
 
-## 安装与运行
+### 本地运行
+
+```bash
+node ./index.js nodejs/node
+```
+
+### 注册为全局命令
 
 ```bash
 npm link
 github-activity nodejs/node
 ```
 
-或直接在项目目录中运行：
+## 使用方式
 
-```bash
-node ./index.js nodejs/node
-```
-
-进入交互模式：
-
-```bash
-node ./index.js
-```
-
-## 命令示例
+### 直接查询
 
 ```bash
 github-activity nodejs/node
 github-activity https://github.com/nodejs/node --commits 20
 github-activity vuejs/core --branch main --json
-github-activity --interactive
 ```
 
-## 可用参数
+### 交互模式
+
+```bash
+github-activity
+```
+
+或：
+
+```bash
+node ./index.js
+```
+
+## 命令参数
 
 - `--commits <number>`：展示最近多少条提交
-- `--branch <name>`：指定分支
+- `--branch <name>`：指定分支查询
 - `--json`：输出 JSON
 - `--interactive`：强制进入交互模式
-- `--help`：显示帮助
+- `--help`：显示帮助信息
 - `--version`：显示版本
 
 ## 环境变量
@@ -58,10 +64,41 @@ github-activity --interactive
 GITHUB_TOKEN=your_token_here
 ```
 
-如果配置了 `GITHUB_TOKEN`，CLI 会优先使用 GitHub API Token 请求，降低限流概率。
+配置后会自动带上 GitHub Token 请求 API，适合频繁查询时减少限流。
+
+## 输出内容
+
+默认终端输出包含：
+
+- 仓库基础信息
+- 最近若干条提交
+- 最近 30 天提交数
+- 活跃作者数
+- 最近一次提交时间
+- Top Authors 排行
+
+## 示例
+
+```bash
+github-activity nodejs/node --commits 5
+github-activity microsoft/typescript --json
+github-activity vercel/next.js --branch canary
+```
 
 ## 退出交互模式
 
 ```text
 exit
 ```
+
+## 开发
+
+```bash
+npm test
+```
+
+当前项目基于 Node.js 原生能力实现，要求 Node.js 18 或更高版本。
+
+## License
+
+MIT

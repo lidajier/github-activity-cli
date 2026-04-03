@@ -2,11 +2,31 @@
   "name": "github-activity-cli",
   "version": "1.1.0",
   "description": "CLI tool to inspect GitHub repository activity and health",
+  "license": "MIT",
   "type": "module",
   "bin": {
     "github-activity": "./index.js"
   },
   "scripts": {
-    "start": "node ./index.js"
+    "start": "node ./index.js",
+    "test": "node ./index.js --help"
+  },
+  "keywords": [
+    "github",
+    "cli",
+    "activity",
+    "repository",
+    "commits"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lidajier/github-activity-cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lidajier/github-activity-cli/issues"
+  },
+  "homepage": "https://github.com/lidajier/github-activity-cli#readme",
+  "engines": {
+    "node": ">=18"
   }
 }
